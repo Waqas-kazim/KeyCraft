@@ -1,0 +1,52 @@
+{
+  "name": "keycraft",
+  "version": "1.0.0",
+  "description": "KeyCraft — Offline-first Linux desktop touch-typing tutor",
+  "author": "Waqas Kazim",
+  "license": "MIT",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && npm run build:electron && NODE_ENV=development electron .\"",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "tsc --noEmit && vite build && npm run build:electron",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dist:appimage": "npm run build && electron-builder --linux AppImage"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.8",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.waqaskazim.keycraft",
+    "productName": "KeyCraft",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education",
+      "synopsis": "Learn to touch-type on Linux"
+    }
+  }
+}
